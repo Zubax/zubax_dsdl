@@ -1,7 +1,8 @@
 # FluxGrip device configuration. The new configuration is persisted when the node is restarted.
 # The Cyphal topic remap string is configured separately.
 
-uint8 VERSION_VALID = 2
+uint8 VERSION_VALID = 3
+uint8 VERSION_LEGACY = 2
 uint8 version
 
 uint3 prio_feedback     # Message priority of the feedback topic. Lower values have higher priority.
@@ -10,7 +11,11 @@ bool enable_second_can_interface
 
 uint32 can_bitrate      # Nominal bitrate of all CAN interfaces [bit/s].
 
-void64
+uint8 PULSE_VOLTAGE_PCT_MIN = 1
+uint8 PULSE_VOLTAGE_PCT_MAX = 100
+uint8 PULSE_VOLTAGE_PCT_DEFAULT = 2
+uint8 pulse_voltage_pct # Percent of the 650 V pulse reference for the forward and reverse pulses.
+void56
 void64
 void64
 void64
@@ -20,6 +25,8 @@ uint16[9] target_duty_cycle   # Target duty cycle for each bus-voltage bucket, s
 uint16[9] min_duty_cycle      # Minimum duty cycle for each bus-voltage bucket, scaled by 1e3.
 uint16[9] ramp_cap_voltage    # Capacitor voltage where the target duty is reached for each bucket [V].
 int8[64] ds
-# Do not alter unless advised by Zubax.
+# Optional custom demagnetization sequence. Set all elements to zero to use one reverse pulse at pulse_voltage_pct.
+# Otherwise each signed element is a percentage of 650 V, and the first zero terminates the sequence.
+# Do not alter the custom sequence unless advised by Zubax.
 
 @extent 256 * 8
