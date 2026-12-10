@@ -1,7 +1,7 @@
 # FluxGrip device configuration. The new configuration is persisted when the node is restarted.
 # The Cyphal topic remap string is configured separately.
 
-uint8 VERSION_VALID = 2
+uint8 VERSION_VALID = 3
 uint8 version
 
 uint3 prio_feedback     # Message priority of the feedback topic. Lower values have higher priority.
@@ -10,7 +10,8 @@ bool enable_second_can_interface
 
 uint32 can_bitrate      # Nominal bitrate of all CAN interfaces [bit/s].
 
-void64
+bool enable_leds       # Enable all LEDs, including the magnet state, CAN, and activity indicators.
+void63
 void64
 void64
 void64
