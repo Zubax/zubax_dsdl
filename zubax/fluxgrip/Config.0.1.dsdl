@@ -10,7 +10,8 @@ bool enable_second_can_interface
 
 uint32 can_bitrate      # Nominal bitrate of all CAN interfaces [bit/s].
 
-void64
+bool disable_leds      # Disable all LEDs
+void63
 void64
 void64
 void64
